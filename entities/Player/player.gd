@@ -1,12 +1,21 @@
 extends CharacterBody3D
 class_name Player
 
+const MAX_SPEED = Vector3(10, 10, 10)
+const MAX_SPEED_SQ = 100
+
 @export
 var dir_change_factor: float = 100.
 
+@export
+var speed: float = 100.
+
+@export_range(0, 1, .01)
+var friction: float = 0.7
+
 # ---
 
-var move_direction: Vector3
+var move_direction: Vector3 = Vector3.ZERO
 
 # ---
 
@@ -18,15 +27,24 @@ func _process(delta: float) -> void:
             input_dir,
             min(self.dir_change_factor * delta, 1)
         ).normalized()
+    else:
+        self.move_direction = Vector3.ZERO
 
 func _physics_process(delta: float) -> void:
-    if self.move_direction == Vector3.ZERO:
-        return
+    var friction_amt = clamp((
+        self.velocity.length_squared() / MAX_SPEED_SQ
+    ), 0, 1)
 
-    self.position += (
-        self.move_direction *
-        delta
-    )
+    var next_vel = self.velocity * friction_amt
+    if self.move_direction != Vector3.ZERO:
+        next_vel += (
+            self.move_direction *
+            self.speed *
+            delta
+        )
+
+    self.velocity = next_vel
+    self.move_and_slide()
 
 # ---
 

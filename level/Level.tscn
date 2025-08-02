@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3 uid="uid://drr5k7tjpn4ol"]
+
+[ext_resource type="Script" uid="uid://3bfckkrlx0xw" path="res://level/level.gd" id="1_xnnxx"]
+[ext_resource type="PackedScene" uid="uid://ebr1jpqe2bso" path="res://entities/Cow/cow.tscn" id="2_1bmx2"]
+[ext_resource type="PackedScene" uid="uid://dwbmf5jc3i1gh" path="res://entities/Player/Player.tscn" id="3_s6u1s"]
+
+[node name="Level" type="Node3D"]
+script = ExtResource("1_xnnxx")
+
+[node name="Cow" parent="." instance=ExtResource("2_1bmx2")]
+
+[node name="Player" parent="." instance=ExtResource("3_s6u1s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.0796, 0, 0)

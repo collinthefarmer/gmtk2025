@@ -3,6 +3,11 @@ class_name Cow
 
 # ---
 
+@export
+var moove_speed: float = 100.
+
+# ---
+
 @onready
 var mooer: AudioStreamPlayer3D = %Mooer
 
@@ -22,7 +27,7 @@ var moove_direction: Vector3 = Vector3.ZERO
 
 # ---
 
-func _init() -> void:
+func _ready() -> void:
     hear_area.body_entered.connect(self._on_hear)
     hear_area.body_exited.connect(self._on_stop_hearing)
 
@@ -32,6 +37,7 @@ func _process(delta: float) -> void:
             self.position - GameService.get_player_position()
         ).normalized()
 
+func _physics_process(delta: float) -> void:
     self.moove(self.moove_direction * self.moove_speed * delta)
 
 # ---
